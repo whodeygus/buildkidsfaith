@@ -1,4 +1,5 @@
 const { getSupabaseAdmin } = require('./_supabaseAdmin');
+const { notifyNewLead } = require('./_notify');
 
 // Saves a free-sample-lesson request (name, church, email) to the leads table.
 // The download links are shown on the page either way: a database hiccup
@@ -34,6 +35,14 @@ module.exports = async (req, res) => {
   if (!name || !EMAIL_RE.test(email)) {
     res.status(400).json({ error: 'Please enter your name and a valid email.' });
     return;
+  }
+
+  // Email the owner first, so a database problem never costs them the lead.
+  // Must finish before responding: Vercel may stop the function afterward.
+  try {
+    await notifyNewLead({ name, church, email, role });
+  } catch (err) {
+    console.error('free-lesson: notification email failed', err);
   }
 
   try {

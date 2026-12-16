@@ -5,6 +5,7 @@
   "description": "BuildKidsFaith site with member login and gated curriculum downloads.",
   "dependencies": {
     "@supabase/supabase-js": "^2.50.0",
+    "nodemailer": "^10.6.7",
     "stripe": "^16.12.0"
   }
 }

@@ -48,3 +48,18 @@ insert into public.keepalive (id) values (true) on conflict (id) do nothing;
 alter table public.keepalive enable row level security;
 -- No policies defined on purpose: only the service role (which bypasses
 -- RLS) ever touches this table. No one else needs read or write access.
+
+-- Churches that requested the free sample lesson at /free-lesson/.
+-- View them in the Supabase dashboard: Table Editor > leads.
+create table if not exists public.leads (
+  id uuid primary key default gen_random_uuid(),
+  name text not null,
+  church text,
+  email text not null,
+  role text,
+  source text not null default 'free-lesson',
+  created_at timestamptz not null default now()
+);
+
+alter table public.leads enable row level security;
+-- No policies on purpose: only the server (service role) writes or reads leads.

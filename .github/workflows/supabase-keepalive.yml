@@ -21,6 +21,10 @@ jobs:
     steps:
       - name: Write to Supabase keepalive table
         run: |
+          if [ -z "${SUPABASE_URL}" ] || [ -z "${SUPABASE_SERVICE_ROLE_KEY}" ]; then
+            echo "::error::The SUPABASE_URL or SUPABASE_SERVICE_ROLE_KEY repository secret is missing or empty. Add both under Settings > Secrets and variables > Actions."
+            exit 1
+          fi
           now=$(date -u +%Y-%m-%dT%H:%M:%SZ)
           code=$(curl -sS -o /tmp/response.txt -w "%{http_code}" \
             -X PATCH \

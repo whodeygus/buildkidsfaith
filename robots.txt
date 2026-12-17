@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
+# Member-only and form endpoints: not pages, and they correctly answer
+# crawlers with 401/405. Keep search engines out of them.
+Disallow: /api/
 
 Sitemap: https://www.buildkidsfaith.com/sitemap.xml
